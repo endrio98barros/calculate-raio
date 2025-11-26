@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Arco</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+    input { width: 100%; padding: 10px; margin: 8px 0; font-size: 1.1em; }
+    button { width: 100%; padding: 12px; font-size: 1.1em; margin-top: 10px; }
+    #resultado { margin-top: 20px; font-size: 1.3em; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Calculadora: Relações w, y, L, S, h1, h2</h2>
+
+  <!-- IMAGEM ABAIXO DO TÍTULO -->
+  <img src="imagem-raio-curva.png" alt="Figura ilustrativa" style="width:100%; margin-top:10px; border:1px solid #ccc;">
+
+  <label>x:</label>
+  <input type="number" id="x" step="any" />
+
+  <label>r:</label>
+  <input type="number" id="r" step="any" />
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function calcular() {
+      const x = parseFloat(document.getElementById('x').value);
+      const r = parseFloat(document.getElementById('r').value);
+
+      if (isNaN(x) || isNaN(r)) {
+        document.getElementById('resultado').innerHTML = 'Preencha x e r.';
+        return;
+      }
+
+      const w = r * (2 - x) / x;
+      const y = r * Math.sqrt(4 - x*x);
+      const L = y / x;
+      const S = 2 * r * Math.asin(y / (2*r));
+      const h1 = r - Math.sqrt(r*r - (y*y)/4);
+      const h2 = Math.sqrt(r*r - (y*y)/16) - Math.sqrt(r*r - (y*y)/4);
+
+      document.getElementById('resultado').innerHTML =
+        'w = ' + w.toFixed(2) + '<br>' +
+        'y = ' + y.toFixed(2) + '<br>' +
+        'L = ' + L.toFixed(2) + '<br>' +
+        'S = ' + S.toFixed(2) + '<br>' +
+        'h1 = ' + h1.toFixed(2) + '<br>' +
+        'h2 = ' + h2.toFixed(2);
+    }
+  </script>
+</body>
+</html>
